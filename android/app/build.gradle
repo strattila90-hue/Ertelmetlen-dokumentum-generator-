@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+def vc = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
+android {
+    namespace 'hu.ertelmetlen.dokgen'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'hu.ertelmetlen.dokgen'
+        minSdk 26
+        targetSdk 35
+        versionCode vc
+        versionName "1.0.${vc}"
+    }
+    signingConfigs {
+        // Szándékosan nyilvános, vicc-app aláíró kulcs: így a frissítés telepítés közben felülírható.
+        release {
+            storeFile file('ertelmetlen.jks')
+            storePassword 'ertelmetlen'
+            keyAlias 'odon'
+            keyPassword 'ertelmetlen'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    sourceSets { main { assets.srcDirs = ['../../web'] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
