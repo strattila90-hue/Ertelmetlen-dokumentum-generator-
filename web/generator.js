@@ -97,14 +97,8 @@ var EREDET = [
   function (s) { return 'A nyomtatvány a „Minden tárgynak legyen papírja” kezdeményezés része, amelyet Ödön hadnagy indított el, és amelynek szintén van papírja.'; },
   function (s) { return 'A dokumentum bevezetését egy 34 oldalas előterjesztés indokolta, amelynek legfontosabb mondata: „' + cap(s.n) + ' is ember.”'; }
 ];
-var GYAKORISAG = ['naponta kétszer (egyszer reggel, egyszer pedig azért, hogy legyen második)', 'óránként, éjszaka is', 'minden szolgálatváltáskor, és ha nincs szolgálatváltás, akkor is',
-  'hetente, de visszamenőleg naponta', 'minden alkalommal, amikor valaki ránéz (a ránézést is rögzíteni kell)', 'negyedévente, napi bontásban',
-  'esetenként, vagyis mindig', 'minden hónap első és utolsó munkanapján, valamint a kettő között'];
 var PELD = ['3 példányban (a 3. példány a 2. példány másolata)', '5 példányban, amelyből 4-et azonnal irattárba kell helyezni', 'egy példányban, majd azt lefénymásolva 6 példányban',
   'kézzel, kék tollal, nyomtatott nagybetűkkel, majd géppel újra', 'két példányban – az egyik a kockás füzetbe ragasztandó', 'elektronikusan, majd kinyomtatva, aláírva és beszkennelve, majd kinyomtatva'];
-var ZARO = ['Eddig senki sem olvasta el.', 'A kitöltött lapokat évente egyszer egy bizottság megszámolja.', 'A lapok tárolására külön szekrényt rendszeresítettek (a szekrénynek is van nyilvántartása).',
-  'A dokumentum hiánya fegyelmi vétség; a tartalma senkit nem érdekel.', 'Ödön hadnagy szerint ez „csak 5 perc”. Mérve: 47 perc.', 'A papír szerint a helyzet stabil. A valóságot nem vizsgálták.',
-  'Bevezetése óta a hatékonyság nem változott. Ezt egy újabb táblázat igazolja.', 'Ha a rovat nem értelmezhető, „nem értelmezhető” beírandó – ez a leggyakoribb bejegyzés.'];
 
 
 /* ---------- Az idióta teendők (az ötletkártyára) ---------- */
@@ -411,21 +405,19 @@ function gyart(tipusSzam, mag) {
   var T = tipus(tipusSzam), R = rng(mag * 2654435761 + tipusSzam);
   var d = new Date(2026, R.int(0, 11), R.int(1, 28));
   var c = { R: R, s: T.s, d: d };
-  var leiras = T.k ? T.f.d : (R.pick(EREDET)(T.s, R) + ' ' + T.f.d);
-  var extra = T.k ? '' : ('Vezetése ' + R.pick(GYAKORISAG) + ', ' + R.pick(PELD) + '. ');
+  var leiras = T.k ? T.f.d : (R.chance(0.5) ? R.pick(EREDET)(T.s, R) : T.f.d);
   var tenyek = T.k ? [] : [R.pick(T.s.x)];
   var test = T.f.r(c);
   var sz = R.some(ALAIRO, R.int(3, 5));
   var szig = sz.map(function (a, i) { return '<div class="sig"><span class="sl">' + a + ':</span><span class="sn">' + (i === 0 && R.chance(0.6) ? HADNAGY : ember(R)) + '</span><span class="sline"></span></div>'; }).join('');
   var perc = R.int(15, 140);
-  var teendok = T.k ? [] : [R.pick(T.s.x), 'Naponta ellenőrizni kell: „' + R.pick(T.s.c) + '”', R.pick(TEENDO)(T.s)];
-  if (!T.k && R.chance(0.5)) teendok.push(R.pick(TEENDO)(T.s));
+  var teendok = T.k ? [] : [R.chance(0.5) ? R.pick(T.s.x) : 'Naponta ellenőrizni: „' + R.pick(T.s.c) + '”', R.pick(TEENDO)(T.s)];
   teendok = teendok.filter(function (t, i) { return teendok.indexOf(t) === i; });
   return {
     tipus: ((tipusSzam % OSSZES) + OSSZES) % OSSZES, mag: mag,
     iktato: pad(((tipusSzam % OSSZES) + OSSZES) % OSSZES, 4) + '-' + mag + '/' + d.getFullYear() + '/ÉRTLM',
     cim: T.cim,
-    leiras: leiras + ' ' + extra + R.pick(ZARO),
+    leiras: leiras,
     perc: perc,
     teendok: teendok,
     html: '<div class="dh"><div class="org">' + R.pick(SZERV) + '</div><div class="mino">' + R.pick(MINO) + '</div></div>' +
