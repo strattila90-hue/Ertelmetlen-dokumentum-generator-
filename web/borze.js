@@ -18,7 +18,7 @@ var B_SABLON = [
   function (R) { return 'Vezessünk be „nyomtatványmentes napot”, amelyről nyomtatványon kell előre bejelenteni a részvételt.'; },
   function (R, s) { return Az(s.n) + ' adatait a menetlevél hátoldalára is írjuk fel, arra az esetre, ha az előoldal elveszne.'; }
 ];
-var B_REAKC = ['Ödön hadnagy: „Ez kiváló, holnaptól kötelező.”', 'Ödön hadnagy: „Három példányban kérem.”', 'Ödön hadnagy: „Miért nem gondoltam erre én?”',
+var B_REAKC = ['Ödön: „Ez kiváló, holnaptól kötelező.”', 'Ödön: „Három példányban kérem.”', 'Ödön: „Miért nem gondoltam erre én?”',
   'Elbírálás alatt (várható idő: 75 év)', 'Továbbítva a Felesleges Iratok Ezredéhez', 'Kiegészítésre visszaküldve: hiányzik a 4. aláírás', 'Rendszeresítve – a végrehajtás nem ellenőrizhető'];
 
 function napiBorze(d) {

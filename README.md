@@ -1,6 +1,6 @@
 # 📄 Értelmetlen Dokumentum Generátor
 
-> Van egy mérnök hadnagy, akinek az a beosztása, hogy nyomtatványokat találjon ki.
+> Van egy kolléga, Papírfalvi Ödön, akinek az a beosztása, hogy nyomtatványokat találjon ki.
 > A telephelyi páramentesítő gépnek felállíttatott egy kockás füzetet. Azóta minden tárgynak van papírja. A papíroknak is.
 
 Egy gombnyomás – és kész egy teljesen felesleges, de szakmainak tűnő katonai dokumentum ötlete: rövid leírás arról, **miért létezik**, és a hozzá tartozó idióta **kötelező teendők**. (A kitöltött papír is megnézhető, ha nagyon kell.)

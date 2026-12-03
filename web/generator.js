@@ -64,12 +64,12 @@ function p(t) { return '<p>' + t + '</p>'; }
 function hand(t) { return '<span class="hand">' + t + '</span>'; }
 
 /* ---------- Szereplők és szervezet (mind kitalált) ---------- */
-var HADNAGY = 'Papírfalvi Ödön mk. hdgy.';
+var ODON = 'Papírfalvi Ödön';
 var NEVEK = ['Bélyegző Béla', 'Iktató Irén', 'Pecsét Pál', 'Táblázat Tamás', 'Rubrika Rozália', 'Aláíró Ákos', 'Másolat Márton',
   'Gemkapocs Gizella', 'Lefűző Lajos', 'Kitöltő Kornél', 'Határidő Hajnalka', 'Mellékletes Mihály', 'Sorszám Sára', 'Fejléc Ferenc',
   'Lábjegyzet Lenke', 'Példány Péter', 'Ellenőrző Elemér', 'Záradék Zoltán', 'Dosszié Dóra', 'Hitelesítő Hugó', 'Nyomtatvány Noémi',
   'Rovat Rudolf', 'Akta Aladár', 'Szignó Szilvia', 'Pótlap Piroska', 'Átvevő Ábel', 'Kimutatás Kálmán', 'Ügyirat Üllő'];
-var RF = ['honv.', 'őrv.', 'tiz.', 'szkv.', 'őrm.', 'tőrm.', 'ftőrm.', 'zls.', 'tzls.', 'fhdgy.', 'hdgy.', 'szds.', 'őrgy.'];
+var RF = ['honv.', 'őrv.', 'tiz.', 'szkv.', 'őrm.', 'tőrm.', 'ftőrm.', 'zls.', 'tzls.', 'szds.', 'őrgy.'];
 var BEOSZT = ['iktató', 'nyilvántartó', 'szolgálatvezető', 'raktárkezelő', 'gépkezelő', 'ügyeletes', 'adminisztrátor',
   'dokumentációs referens', 'kockásfüzet-felelős', 'páramentesítési tiszt', 'nyomtatványgazda', 'pecsétőr'];
 var SZERV = ['Magyar Honvédség 404. Adminisztratív Támogató Zászlóalj', 'MH Telephelyi Dokumentációs és Nyilvántartó Szolgálat',
@@ -86,15 +86,15 @@ function ember(R) { return R.pick(NEVEK) + ' ' + R.pick(RF); }
 
 /* ---------- A „rövid leírás” elemei ---------- */
 var EREDET = [
-  function (s, R) { return 'Papírfalvi Ödön mérnök hadnagy egy reggel észrevette, hogy ' + az(s.n) + ' ' + R.pick(s.ev) + ', és erről semmilyen írásos nyom nem maradt. Azóta marad.'; },
-  function (s) { return 'A dokumentumot Ödön hadnagy egy hétvégi továbbképzés után rendszeresítette, ahol hallotta a „nyomonkövethetőség” szót, és ' + az(s.n) + ' volt az első, ami eszébe jutott.'; },
-  function (s) { return 'Egy ellenőrzés során kiderült, hogy ' + az(s.n) + ' létezését semmilyen papír nem igazolja. Ödön hadnagy azóta háromféleképpen igazolja.'; },
-  function (s, R) { return 'Miután ' + az(s.n) + ' ' + R.pick(s.ev) + ', Ödön hadnagy kijelentette: „Ilyen nem fordulhat elő dokumentálatlanul.” Elő is fordul azóta is, de dokumentáltan.'; },
-  function (s) { return 'Ödön hadnagy szerint ' + az(s.n) + ' „kritikus infrastruktúra”. Senki sem merte megkérdezni, miért.'; },
-  function (s) { return 'Ödön hadnagy egy kockás füzetbe kézzel megrajzolta ezt a táblázatot, majd utasított, hogy a füzetet Excelbe gépeljék be, az Excelt nyomtassák ki, és a kinyomtatott lapot lefűzzék a kockás füzet mellé.'; },
+  function (s, R) { return 'Papírfalvi Ödön egy reggel észrevette, hogy ' + az(s.n) + ' ' + R.pick(s.ev) + ', és erről semmilyen írásos nyom nem maradt. Azóta marad.'; },
+  function (s) { return 'A dokumentumot Ödön egy hétvégi továbbképzés után rendszeresítette, ahol hallotta a „nyomonkövethetőség” szót, és ' + az(s.n) + ' volt az első, ami eszébe jutott.'; },
+  function (s) { return 'Egy ellenőrzés során kiderült, hogy ' + az(s.n) + ' létezését semmilyen papír nem igazolja. Ödön azóta háromféleképpen igazolja.'; },
+  function (s, R) { return 'Miután ' + az(s.n) + ' ' + R.pick(s.ev) + ', Ödön kijelentette: „Ilyen nem fordulhat elő dokumentálatlanul.” Elő is fordul azóta is, de dokumentáltan.'; },
+  function (s) { return 'Ödön szerint ' + az(s.n) + ' „kritikus infrastruktúra”. Senki sem merte megkérdezni, miért.'; },
+  function (s) { return 'Ödön egy kockás füzetbe kézzel megrajzolta ezt a táblázatot, majd utasított, hogy a füzetet Excelbe gépeljék be, az Excelt nyomtassák ki, és a kinyomtatott lapot lefűzzék a kockás füzet mellé.'; },
   function (s, R) { return 'Az előírás onnan ered, hogy ' + R.int(2017, 2025) + '-ben ' + az(s.n) + ' ' + R.pick(s.ev) + '. Kár nem keletkezett, de a dokumentációs hiány „pótolhatatlan” volt.'; },
-  function (s) { return 'Ödön hadnagy úgy véli, ha valami nincs leírva, az meg sem történt. Ezért ' + az(s.n) + ' minden napját leírjuk – így biztosan megtörtént.'; },
-  function (s) { return 'A nyomtatvány a „Minden tárgynak legyen papírja” kezdeményezés része, amelyet Ödön hadnagy indított el, és amelynek szintén van papírja.'; },
+  function (s) { return 'Ödön úgy véli, ha valami nincs leírva, az meg sem történt. Ezért ' + az(s.n) + ' minden napját leírjuk – így biztosan megtörtént.'; },
+  function (s) { return 'A nyomtatvány a „Minden tárgynak legyen papírja” kezdeményezés része, amelyet Ödön indított el, és amelynek szintén van papírja.'; },
   function (s) { return 'A dokumentum bevezetését egy 34 oldalas előterjesztés indokolta, amelynek legfontosabb mondata: „' + cap(s.n) + ' is ember.”'; }
 ];
 var PELD = ['3 példányban (a 3. példány a 2. példány másolata)', '5 példányban, amelyből 4-et azonnal irattárba kell helyezni', 'egy példányban, majd azt lefénymásolva 6 példányban',
@@ -173,7 +173,7 @@ var FAJTAK = [
     var mk = [az(R.pick(s.p)) + ' szemrevételezése', 'a tárgy körbejárása (az óramutató járásával megegyezően)', 'a tárgy körbejárása (ellentétesen, ellenőrzésképp)',
       az(R.pick(s.p)) + ' megszámolása', 'állapotfelmérő fénykép (papíron, kinyomtatva)', 'mérés: ' + s.m[0][0].toLowerCase(), 'a munkautalvány kitöltése', 'a munkautalvány kitöltésének ellenőrzése'];
     R.some(mk, 5).forEach(function (m, i) { var n = R.int(1, 8) * 5; tot += n; rows.push([i + 1, m, n + ' perc', R.pick(['alváz', 'torony', 'papír', 'általános', 'lelki'])]); });
-    return kv([['MU-szám', 'MU-' + c.d.getFullYear() + '/' + R.int(1000, 9999)], ['Tárgy', s.n + ' (' + s.k + ')'], ['Megrendelő', HADNAGY], ['Végrehajtó', ember(R)], ['Állapot', R.pick(['nyitott', 'folyamatban', 'alkatrészre vár (nincs alkatrész)', 'kész, de nincs aláírva'])]]) +
+    return kv([['MU-szám', 'MU-' + c.d.getFullYear() + '/' + R.int(1000, 9999)], ['Tárgy', s.n + ' (' + s.k + ')'], ['Megrendelő', ODON], ['Végrehajtó', ember(R)], ['Állapot', R.pick(['nyitott', 'folyamatban', 'alkatrészre vár (nincs alkatrész)', 'kész, de nincs aláírva'])]]) +
       tbl(['#', 'Munkafolyamat', 'Normaidő', 'Szakág'], rows) + p('Összes normaidő: <b>' + tot + ' perc</b>. Ebből tényleges munka: ' + R.int(0, 3) + ' perc. Felhasznált alkatrész: nincs. Felhasznált papír: ' + R.int(4, 30) + ' lap.');
   } },
   { t: 'Átadás-átvételi jegyzőkönyv', d: 'A tárgy átadása két ember között, egy méteren belül. A jegyzőkönyv szerint a tárgy az átadás közben nem mozdult, csak gazdát cserélt.', r: function (c) {
@@ -194,11 +194,11 @@ var FAJTAK = [
       tbl(['Átlag', 'Medián (becsült)', 'Szórás', 'Előrejelzés'], [[nz(avg) + ' ' + m[1], nz(avg) + ' ' + m[1] + ' (kb.)', R.pick(['jelentős', 'elhanyagolható', 'nem számoltuk']), R.pick(['ugyanez', 'ugyanez, csak decemberben', 'emelkedő (vagy csökkenő)'])]]) +
       p('Következtetés: ' + az(s.n) + ' ' + R.pick(['a vizsgált időszakban létezett.', 'teljesítménye megfelel önmagának.', 'működése statisztikailag nem különbözik a nem működésétől.', 'további statisztikai vizsgálatot igényel.']));
   } },
-  { t: 'Kockás füzet – napi bejegyzések', d: 'Az eredeti, kézzel vezetett változat. Ödön hadnagy szerint a kocka „rendet tart”. A füzet melletti asztalon áll egy második füzet is, amelybe azt kell beírni, hogy az elsőbe beírtunk.', r: function (c) {
+  { t: 'Kockás füzet – napi bejegyzések', d: 'Az eredeti, kézzel vezetett változat. Ödön szerint a kocka „rendet tart”. A füzet melletti asztalon áll egy második füzet is, amelybe azt kell beírni, hogy az elsőbe beírtunk.', r: function (c) {
     var R = c.R, s = c.s, h = '<div class="kocka">';
     for (var i = 0; i < 8; i++) {
       var d = addDays(c.d, i - 7), m = R.pick(s.m);
-      var t = R.pick(['Nem történt semmi.', 'Nem történt semmi (ellenőrizve).', cap(az(s.n)) + ' ' + R.pick(s.ev) + '.', m[0] + ': ' + nz(R.num(m[2], m[3])) + ' ' + m[1] + '.', 'Ugyanaz, mint tegnap.', 'Lásd fent.', 'Szemrevételezve, rendben.', 'Ödön hadnagy megnézte. Elégedett (?)']);
+      var t = R.pick(['Nem történt semmi.', 'Nem történt semmi (ellenőrizve).', cap(az(s.n)) + ' ' + R.pick(s.ev) + '.', m[0] + ': ' + nz(R.num(m[2], m[3])) + ' ' + m[1] + '.', 'Ugyanaz, mint tegnap.', 'Lásd fent.', 'Szemrevételezve, rendben.', 'Ödön megnézte. Elégedett (?)']);
       h += '<div class="kr"><span class="kd">' + (d.getMonth() + 1) + '.' + d.getDate() + '.</span><span class="kt">' + t + '</span><span class="ks">' + R.pick(NEVEK).split(' ')[1].charAt(0) + '.' + R.pick(NEVEK).charAt(0) + '.</span></div>';
     }
     return h + '</div>' + p('A füzet ' + R.int(2, 48) + '. oldala. Kitöltött kockák: ' + R.int(300, 900) + ' db. Üresen hagyott kocka: ' + R.int(1, 4) + ' db (indoklás a túloldalon).');
@@ -207,12 +207,12 @@ var FAJTAK = [
     var R = c.R, s = c.s, rows = [];
     var vesz = [cap(az(s.n)) + ' ' + R.pick(s.ev), 'a tárgy elfelejtődik', 'a tárgy papírja elveszik', 'valaki megkérdezi, mi értelme ennek', 'a tárgy önálló cselekvése', 'papírvágás az űrlap kitöltésekor', 'a táblázat egy oszlopa üresen marad'];
     R.some(vesz, 4).forEach(function (v) { var a = R.int(1, 5), b = R.int(1, 5); rows.push([cap(v), a, b, '<b class="r' + (a * b > 12 ? 3 : a * b > 6 ? 2 : 1) + '">' + a * b + '</b>', R.pick(['újabb nyomtatvány', 'fokozott szemrevételezés', 'eligazítás', 'figyelmeztető tábla a tárgyra', 'kockás füzetbe jegyzés'])]); });
-    return kv([['Értékelt tevékenység', az(s.n) + ' jelenléte'], ['Értékelő', HADNAGY], ['Módszer', '5×5-ös mátrix (a 6×6-os engedélyezése folyamatban)']]) +
+    return kv([['Értékelt tevékenység', az(s.n) + ' jelenléte'], ['Értékelő', ODON], ['Módszer', '5×5-ös mátrix (a 6×6-os engedélyezése folyamatban)']]) +
       tbl(['Veszély', 'Valószínűség', 'Súlyosság', 'Kockázat', 'Intézkedés'], rows) + p('Maradó kockázat: <b>elfogadható</b>, feltéve, hogy ezt a lapot mindenki aláírja.');
   } },
   { t: 'Kérelem', d: 'Kérelem a tárgy rendeltetésszerű használatára. Az engedély megérkezéséig a tárgy használata tilos, de a nyilvántartása kötelező.', r: function (c) {
     var R = c.R, s = c.s;
-    return p('Tisztelt ' + R.pick(['Parancsnok Úr!', 'Hadnagy Úr!', 'Iktató!', 'Illetékes!', 'Akit illet!'])) +
+    return p('Tisztelt ' + R.pick(['Parancsnok Úr!', 'Ödön Úr!', 'Iktató!', 'Illetékes!', 'Akit illet!'])) +
       p('Alulírott ' + ember(R) + ' ' + R.pick(BEOSZT) + ' azzal a kéréssel fordulok Önhöz, hogy ' + az(s.n) + ' ' + R.pick(['rendeltetésszerű használatát', 'egyszeri megérintését', 'megtekintését (közelről)', 'eredeti helyére való visszahelyezését', 'kiürítését (ha szükséges)', 'bekapcsolását és kikapcsolását (ebben a sorrendben)']) + ' ' + dlong(addDays(c.d, R.int(1, 30))) + ' napján engedélyezni szíveskedjék.') +
       p('Kérelmem indoklása: ' + R.pick(['a tárgy ott van, és valakinek használnia kell.', 'a tárgy rendeltetése ezt kívánja.', 'így szólt a parancs (szóban).', 'enélkül a ' + R.pick(TARGYAK).n + ' nyilvántartása sem lehet teljes.']) + ' A kérelemhez csatolom a kérelem benyújtására jogosító engedély másolatát.') +
       kv([['Mellékletek', R.int(2, 9) + ' db (jegyzékük külön mellékletben)'], ['Ügyintézési határidő', R.pick(['30 munkanap', '30 munkanap + 30 munkanap', 'nem kötött (vagyis végtelen)'])]]) +
@@ -229,7 +229,7 @@ var FAJTAK = [
     var f = ['a tárgy napi szemrevételezésének bevezetése', 'a szemrevételezés eredményeinek heti összesítése', 'a heti összesítő havi összesítése', 'a tárgy ' + R.pick(s.m)[0].toLowerCase() + ' értékének rögzítése',
       'új rovat nyitása a kockás füzetben', 'eligazítás a tárgy jelentőségéről', 'figyelmeztető matrica elhelyezése (' + R.pick(['A4', 'A3', 'A5']) + ')', 'a felelősök felelősének kijelölése'];
     var rows = R.some(f, 4).map(function (t, i) { return [i + 1, cap(t), ember(R), R.pick(['azonnal', 'folyamatos', dstr(addDays(c.d, R.int(3, 60))), 'tegnap'])]; });
-    rows.push([rows.length + 1, 'Az intézkedési terv végrehajtásának ellenőrzésére új intézkedési terv kidolgozása', HADNAGY, 'a terv elkészültét követően azonnal']);
+    rows.push([rows.length + 1, 'Az intézkedési terv végrehajtásának ellenőrzésére új intézkedési terv kidolgozása', ODON, 'a terv elkészültét követően azonnal']);
     return kv([['Tárgy', az(s.n) + ' kapcsán felmerült ' + R.pick(['kihívások', 'kérdések', 'nem-problémák', 'lehetőségek'])], ['Kiváltó ok', cap(az(s.n)) + ' ' + R.pick(s.ev) + '.']]) + tbl(['#', 'Feladat', 'Felelős', 'Határidő'], rows);
   } },
   { t: 'Leolvasási jegyzőkönyv', d: 'Egy mérőszám leolvasása három ember feladata: egy olvas, egy figyeli, hogy jól olvas-e, egy pedig figyeli a figyelőt.', r: function (c) {
@@ -248,7 +248,7 @@ var FAJTAK = [
   { t: 'Kezelői vizsga – jegyzőkönyv', d: 'A tárgyat csak az kezelheti, aki elméleti és gyakorlati vizsgát tett belőle. A vizsgabizottság tagjai nem vizsgáztak.', r: function (c) {
     var R = c.R, s = c.s;
     var kerd = ['Mi a tárgy neve? (' + s.n + ')', 'Hol található a tárgy?', 'Mi a tárgy leltári kódja? (' + s.k + ')', 'Sorolja fel a tárgy tartozékait!', 'Mi a teendő, ha ' + az(s.n) + ' ' + R.pick(s.ev) + '?', 'Melyik nyomtatványt kell kitölteni a tárgy megérintése előtt?', 'Hány példányban?'];
-    return kv([['Vizsgázó', ember(R)], ['Vizsgatárgy', cap(s.n) + ' kezelése (alapfok)'], ['Bizottság elnöke', HADNAGY]]) +
+    return kv([['Vizsgázó', ember(R)], ['Vizsgatárgy', cap(s.n) + ' kezelése (alapfok)'], ['Bizottság elnöke', ODON]]) +
       tbl(['Kérdés', 'Pont', 'Elért'], R.some(kerd, 5).map(function (k) { var mx = R.int(2, 5); return [k, mx, R.int(0, mx)]; })) +
       sec('Gyakorlati rész') + chk(['A tárgy szemrevételezése', 'A tárgy megközelítése szabályos távolságból', 'A tárgy NEM érintése engedély nélkül', 'A nyomtatvány kitöltése kék tollal'], R) +
       p('Eredmény: <b>' + R.pick(['megfelelt', 'megfelelt (elsőre)', 'feltételesen megfelelt', 'megfelelt, de még egy vizsgát kell tennie a vizsgáról']) + '</b>. A jogosítvány érvényes ' + R.int(6, 24) + ' hónapig, utána ismételni kell.');
@@ -283,9 +283,9 @@ var FAJTAK = [
 
 /* ---------- Különleges, egyedi dokumentumok ---------- */
 var KULON = [
-  { t: 'Nyilvántartás a nyilvántartásokról', d: 'Ödön hadnagy legbüszkébb műve: egy lista az összes listáról. Saját magát is tartalmazza, ami egyes tisztek szerint paradoxont okoz.', r: function (c) {
+  { t: 'Nyilvántartás a nyilvántartásokról', d: 'Ödön legbüszkébb műve: egy lista az összes listáról. Saját magát is tartalmazza, ami egyes tisztek szerint paradoxont okoz.', r: function (c) {
     var R = c.R; var rows = R.some(TARGYAK, 8).map(function (s, i) { return [i + 1, cap(s.n) + ' – ' + R.pick(FAJTAK).t.toLowerCase(), ember(R), R.int(1, 40) + ' lap']; });
-    rows.push([9, 'Nyilvántartás a nyilvántartásokról (ez)', HADNAGY, '∞ lap']);
+    rows.push([9, 'Nyilvántartás a nyilvántartásokról (ez)', ODON, '∞ lap']);
     return tbl(['#', 'Nyilvántartás megnevezése', 'Vezeti', 'Terjedelem'], rows) + p('Ha a nyilvántartás nem szerepel a nyilvántartások nyilvántartásában, akkor nem nyilvántartás, hanem csak egy papír.');
   } },
   { t: 'A kockás füzet kockáinak darabszám-ellenőrző jegyzőkönyve', d: 'Valaki felvetette, hogy a gyártó esetleg kevesebb kockát tett a füzetbe. A számolás három napig tartott.', r: function (c) {
@@ -319,10 +319,10 @@ var KULON = [
   { t: 'Aláírásminta-nyilvántartó lap', d: 'Az aláírásmintákat hitelesíteni kell, ehhez aláírásminta kell. Az első aláírásmintát senki nem hitelesítette, ezért minden azóta adott aláírás „feltételes”.', r: function (c) {
     var R = c.R; return tbl(['Név', 'Aláírásminta 1', 'Aláírásminta 2 (ellenőrző)', 'Hasonlóság'], [1, 2, 3, 4, 5].map(function () { return [ember(R), '', '', R.int(40, 100) + '%']; })) + p('80% alatti hasonlóságnál az aláíró köteles új aláírást tanulni.');
   } },
-  { t: 'Táblázat a táblázatok oszlopszámáról', d: 'A túl sok oszlop zavaró, a túl kevés gyanús. Ödön hadnagy szerint az ideális oszlopszám „eggyel több, mint most”.', r: function (c) {
+  { t: 'Táblázat a táblázatok oszlopszámáról', d: 'A túl sok oszlop zavaró, a túl kevés gyanús. Ödön szerint az ideális oszlopszám „eggyel több, mint most”.', r: function (c) {
     var R = c.R; return tbl(['Táblázat', 'Oszlopok', 'Ebből üres', 'Javasolt'], R.some(FAJTAK, 6).map(function (f) { var n = R.int(3, 9); return [f.t, n, R.int(1, n), n + 1]; })) + p('Ennek a táblázatnak 4 oszlopa van. Javasolt: 5.');
   } },
-  { t: 'Szabadságolási kérelem a páramentesítő gép részére', d: 'A gép 2 éve megszakítás nélkül üzemel. Ödön hadnagy szerint jár neki a pihenő, de csak szabályos kérelemmel.', r: function (c) {
+  { t: 'Szabadságolási kérelem a páramentesítő gép részére', d: 'A gép 2 éve megszakítás nélkül üzemel. Ödön szerint jár neki a pihenő, de csak szabályos kérelemmel.', r: function (c) {
     var R = c.R; return kv([['Kérelmező', 'páramentesítő gép (PMG), képviseli: ' + ember(R)], ['Igényelt szabadság', R.int(3, 14) + ' nap'], ['Helyettesítés', R.pick(['nyitott ablak', 'egy másik páramentesítő gép (kölcsön)', 'nincs – a pára várni fog'])], ['Úti cél', 'raktár, 2-es helyiség (marad)']]) +
       sec('Döntés') + p('<b>' + R.pick(['ELUTASÍTVA – a páratartalom nem tud szabadságra menni.', 'ENGEDÉLYEZVE – kikapcsolt állapotban, de a víztartályt naponta ellenőrizni kell.', 'FÜGGŐBEN – hiányzik az orvosi igazolás.']) + '</b>');
   } },
@@ -336,8 +336,8 @@ var KULON = [
   { t: 'Kávéfogyasztási menetlevél', d: 'A kávé üzemanyag, ezért menetlevélre kell venni. Egy bögre = egy „út”.', r: function (c) {
     var R = c.R; return tbl(['Időpont', 'Fogyasztó', 'Adag', 'Bögre', 'Cél'], [1, 2, 3, 4, 5, 6].map(function () { return [R.int(6, 16) + ':' + pad(R.int(0, 59), 2), ember(R), R.pick(['1', '1', '2', '½']), R.pick(['saját', 'idegen', '„NE NYÚLJ HOZZÁ” feliratú']), R.pick(['ébrenlét', 'táblázatkitöltés', 'értekezlet túlélése', 'reggeli', 'nincs'])]; })) + p('Napi összes fogyasztás: ' + R.int(14, 40) + ' adag. Megtett út: a kávéfőzőtől az asztalig és vissza.');
   } },
-  { t: 'Csend-nyilvántartás', d: 'Ödön hadnagy szerint a csend is erőforrás. Mérése egy stopperrel történik, ami ketyeg.', r: function (c) {
-    var R = c.R; return tbl(['Kezdete', 'Vége', 'Időtartam', 'Megszakította'], [1, 2, 3, 4, 5].map(function () { var a = R.int(8, 15), m = R.int(0, 50); return [a + ':' + pad(m, 2), a + ':' + pad(m + R.int(1, 9), 2), R.int(1, 9) + ' perc', R.pick(['vízadagoló bugyborékolás', 'mikrohullámú sütő pittyenés', 'Ödön hadnagy („van még egy táblázat”)', 'a páramentesítő gép', 'köhögés']) ]; })) + p('A leghosszabb csend: ' + R.int(4, 11) + ' perc. A csend mérését a stopper ketyegése megzavarta.');
+  { t: 'Csend-nyilvántartás', d: 'Ödön szerint a csend is erőforrás. Mérése egy stopperrel történik, ami ketyeg.', r: function (c) {
+    var R = c.R; return tbl(['Kezdete', 'Vége', 'Időtartam', 'Megszakította'], [1, 2, 3, 4, 5].map(function () { var a = R.int(8, 15), m = R.int(0, 50); return [a + ':' + pad(m, 2), a + ':' + pad(m + R.int(1, 9), 2), R.int(1, 9) + ' perc', R.pick(['vízadagoló bugyborékolás', 'mikrohullámú sütő pittyenés', 'Ödön („van még egy táblázat”)', 'a páramentesítő gép', 'köhögés']) ]; })) + p('A leghosszabb csend: ' + R.int(4, 11) + ' perc. A csend mérését a stopper ketyegése megzavarta.');
   } },
   { t: 'Fénymásolat-hitelesítő lap', d: 'A fénymásolatról készült fénymásolat hiteles, ha a hitelesítő lapot is lefénymásolják.', r: function (c) {
     var R = c.R; return kv([['Eredeti dokumentum', 'nincs meg (csak másolat)'], ['Másolat sorszáma', R.int(2, 9) + '. generáció'], ['Olvashatóság', R.int(10, 70) + '%'], ['Hitelesítő', ember(R)]]) + p('Igazolom, hogy a másolat egyezik a másolattal, amelyről készült.');
@@ -357,16 +357,16 @@ var KULON = [
   { t: 'Értekezlet a következő értekezlet időpontjáról', d: 'Az értekezlet egyetlen napirendi pontja a következő értekezlet. Az értekezlet sikerrel zárult: lesz következő.', r: function (c) {
     var R = c.R; return kv([['Időpont', dlong(c.d) + ' 9:00–' + R.int(10, 12) + ':' + pad(R.int(0, 59), 2)], ['Résztvevők', R.int(6, 14) + ' fő'], ['Napirend', '1. A következő értekezlet időpontja'], ['Döntés', 'A következő értekezlet: ' + dlong(addDays(c.d, 7)) + ', napirend: a következő értekezlet időpontja']]) + p('Az értekezletről emlékeztető készült, amelyet a következő értekezleten fogunk megtárgyalni.');
   } },
-  { t: 'Ödön hadnagy dokumentum-gyártási teljesítménye', d: 'Havi KPI: hány új nyomtatványt találtak ki. A cél minden hónapban az előző havi +20%.', r: function (c) {
+  { t: 'Ödön dokumentum-gyártási teljesítménye', d: 'Havi KPI: hány új nyomtatványt találtak ki. A cél minden hónapban az előző havi +20%.', r: function (c) {
     var R = c.R, n = R.int(8, 20); return tbl(['Hónap', 'Új nyomtatvány', 'Kitöltött lap', 'Elolvasott lap', 'Teljesítés'], [0, 1, 2, 3].map(function (i) { var x = Math.round(n * Math.pow(1.2, i)); return [HO[(c.d.getMonth() + 9 + i) % 12], x, x * R.int(40, 90), 0, (100 + i * 20) + '%']; })) + p('Értékelés: kiemelkedő. A felhasználók értékelését nem kértük ki.');
   } },
   { t: 'Kitöltési útmutató a kitöltési útmutatóhoz', d: 'A nyomtatványok kitöltési útmutatója túl bonyolult lett, ezért készült hozzá egy útmutató. A második útmutató hosszabb.', r: function (c) {
-    var R = c.R; return '<ol class="ol">' + ['Olvassa el az útmutatót.', 'Olvassa el újra, mert elsőre senki nem érti.', 'Ha egy rovat nem értelmezhető, írja be: „nem értelmezhető”.', 'Ha a „nem értelmezhető” sem értelmezhető, forduljon az útmutató szerzőjéhez.', 'A szerző ' + HADNAGY + ', aki egy újabb útmutatót fog írni.', 'Az útmutató elolvasását igazolja aláírásával (lásd: útmutató az aláíráshoz).'].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>';
+    var R = c.R; return '<ol class="ol">' + ['Olvassa el az útmutatót.', 'Olvassa el újra, mert elsőre senki nem érti.', 'Ha egy rovat nem értelmezhető, írja be: „nem értelmezhető”.', 'Ha a „nem értelmezhető” sem értelmezhető, forduljon az útmutató szerzőjéhez.', 'A szerző ' + ODON + ', aki egy újabb útmutatót fog írni.', 'Az útmutató elolvasását igazolja aláírásával (lásd: útmutató az aláíráshoz).'].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>';
   } },
   { t: 'Ellenőrző lap arról, hogy az ellenőrző lap ki van-e töltve', d: 'Kiderült, hogy az ellenőrző lapok egy része kitöltetlen. Ezért ellenőrző lapot vezettünk be az ellenőrző lapokra.', r: function (c) {
     var R = c.R; return chk(['Az ellenőrző lap megvan', 'Az ellenőrző lap ki van töltve', 'Az ellenőrző lap aláírva', 'Ez az ellenőrző lap ki van töltve', 'Ennek az ellenőrző lapnak az ellenőrző lapja is ki van töltve'], R);
   } },
-  { t: 'Bélyegzőlenyomat-minőségi besorolás', d: 'A pecsétek nem egyformák. Ödön hadnagy ötfokú skálát dolgozott ki, a 3-as alatti pecsétet újra kell pecsételni.', r: function (c) {
+  { t: 'Bélyegzőlenyomat-minőségi besorolás', d: 'A pecsétek nem egyformák. Ödön ötfokú skálát dolgozott ki, a 3-as alatti pecsétet újra kell pecsételni.', r: function (c) {
     var R = c.R; return tbl(['Dokumentum', 'Élesség', 'Egyenesség', 'Tinta', 'Összesen', 'Döntés'], [1, 2, 3, 4, 5].map(function (n) { var a = R.int(1, 5), b = R.int(1, 5), t = R.int(1, 5), s = Math.round((a + b + t) / 3); return [n + '. irat', a, b, t, s, s < 3 ? 'újrapecsételés' : 'elfogadva']; }));
   } },
   { t: 'Vonalzó-hitelesítés másik vonalzóval', d: 'Két vonalzó kölcsönösen hitelesíti egymást. Ha eltérnek, mindkettő érvénytelen, és a táblázatokat szabadkézzel kell rajzolni.', r: function (c) {
@@ -383,7 +383,7 @@ var KULON = [
     var R = c.R; return kv([['Mérés módja', 'nedves ronggyal (a nedvességét a páramentesítő gép igazolja)'], ['Mért szárazság', R.int(81, 99) + '%'], ['Eredmény', 'száraz (igazoltan)'], ['Hitelesítő', ember(R)]]) + p('Az igazolás szárazon tartandó.');
   } },
   { t: 'Telephelyi menetlevél-nyilvántartás a menetlevelek menetleveleiről', d: 'A menetlevelek is utaznak: az irodából az ügyeletre és vissza. Ezért a menetleveleknek is van menetlevelük.', r: function (c) {
-    var R = c.R; return tbl(['Menetlevél', 'Honnan', 'Hová', 'Megtett út', 'Kísérő'], [1, 2, 3, 4].map(function () { return ['ML/' + R.int(100, 999), R.pick(['iroda', 'ügyelet', 'irattár']), R.pick(['ügyelet', 'iroda', 'Ödön hadnagy asztala']), R.int(8, 120) + ' m', ember(R)]; }));
+    var R = c.R; return tbl(['Menetlevél', 'Honnan', 'Hová', 'Megtett út', 'Kísérő'], [1, 2, 3, 4].map(function () { return ['ML/' + R.int(100, 999), R.pick(['iroda', 'ügyelet', 'irattár']), R.pick(['ügyelet', 'iroda', 'Ödön asztala']), R.int(8, 120) + ' m', ember(R)]; }));
   } },
   { t: 'Hólapát nyári készenléti jelentése', d: 'Júliusban is jelenteni kell a hólapát készenlétét, hiszen a hó „bármikor eshet”.', r: function (c) {
     var R = c.R; return kv([['Időszak', 'július'], ['Hőmérséklet', R.int(28, 36) + ' °C'], ['Lehullott hó', '0 cm'], ['Készenlét', '100% (harckész)'], ['Ellenőrizte', ember(R)]]) + p('A hólapát a sarokban állt, és várt. Jól csinálta.');
@@ -409,7 +409,7 @@ function gyart(tipusSzam, mag) {
   var tenyek = T.k ? [] : [R.pick(T.s.x)];
   var test = T.f.r(c);
   var sz = R.some(ALAIRO, R.int(3, 5));
-  var szig = sz.map(function (a, i) { return '<div class="sig"><span class="sl">' + a + ':</span><span class="sn">' + (i === 0 && R.chance(0.6) ? HADNAGY : ember(R)) + '</span><span class="sline"></span></div>'; }).join('');
+  var szig = sz.map(function (a, i) { return '<div class="sig"><span class="sl">' + a + ':</span><span class="sn">' + (i === 0 && R.chance(0.6) ? ODON : ember(R)) + '</span><span class="sline"></span></div>'; }).join('');
   var perc = R.int(15, 140);
   var teendok = T.k ? [] : [R.chance(0.5) ? R.pick(T.s.x) : 'Naponta ellenőrizni: „' + R.pick(T.s.c) + '”', R.pick(TEENDO)(T.s)];
   teendok = teendok.filter(function (t, i) { return teendok.indexOf(t) === i; });
@@ -421,12 +421,12 @@ function gyart(tipusSzam, mag) {
     perc: perc,
     teendok: teendok,
     html: '<div class="dh"><div class="org">' + R.pick(SZERV) + '</div><div class="mino">' + R.pick(MINO) + '</div></div>' +
-      '<div class="meta"><span>Nyt. szám: <b>' + pad(tipusSzam % OSSZES, 4) + '-' + mag + '/' + d.getFullYear() + '/ÉRTLM</b></span><span>' + R.int(1, 9) + '. sz. példány (' + R.int(9, 12) + ' példányban)</span><span>Rendszeresítő: ' + HADNAGY + '</span></div>' +
+      '<div class="meta"><span>Nyt. szám: <b>' + pad(tipusSzam % OSSZES, 4) + '-' + mag + '/' + d.getFullYear() + '/ÉRTLM</b></span><span>' + R.int(1, 9) + '. sz. példány (' + R.int(9, 12) + ' példányban)</span><span>Rendszeresítő: ' + ODON + '</span></div>' +
       '<h2 class="dt">' + esc(T.cim) + '</h2>' +
       (tenyek.length ? '<p class="tj"><b>Szakmai előírás:</b> ' + tenyek[0] + '</p>' : '') +
       test +
       '<div class="sigs">' + szig + '</div>' +
-      '<div class="foot"><span>Melléklet: ' + R.int(0, 6) + ' db (a mellékletek jegyzéke külön mellékletben)</span><span>Megőrzési idő: ' + R.pick(['75 év', 'örökre', '75 év, utána újabb 75', 'amíg Ödön hadnagy szolgál']) + '</span><span>Kitöltési idő: ' + perc + ' perc · Elolvasta: 0 fő</span></div>' +
+      '<div class="foot"><span>Melléklet: ' + R.int(0, 6) + ' db (a mellékletek jegyzéke külön mellékletben)</span><span>Megőrzési idő: ' + R.pick(['75 év', 'örökre', '75 év, utána újabb 75', 'amíg Ödön szolgál']) + '</span><span>Kitöltési idő: ' + perc + ' perc · Elolvasta: 0 fő</span></div>' +
       '<div class="stamp s' + R.int(1, 4) + '" style="--rot:' + R.int(-18, 14) + 'deg">' + R.pick(PECSET) + '</div>'
   };
 }

@@ -9,7 +9,7 @@ var H_HELY = ['egy északi laktanyában', 'egy távoli szigetország helyőrség
   'a Kockásfüzet-gyártók Világkongresszusán', 'egy határ menti őrsön', 'Pecsétvár helyőrségében'];
 var H_SZERV = ['a Nemzetközi Nyomtatványügyi Szövetség (NNYSZ)', 'a Bélyegzőgyártók Világszövetsége', 'az Európai Iktatási Tanács', 'a Páramentesítő Gépek Barátainak Köre',
   'a Gemkapocs-felhasználók Érdekvédelmi Szervezete', 'a Kockás Füzet Alapítvány', 'a Felesleges Táblázatok Kutatóintézete', 'a Nemzetközi Aláírásminta-bizottság'];
-var H_SZEREPLO = ['egy nyugalmazott őrmester', 'egy 19 éves honvéd', 'egy irattáros', 'egy mérnök hadnagy', 'a szolgálatvezető', 'egy szakács',
+var H_SZEREPLO = ['egy nyugalmazott őrmester', 'egy 19 éves honvéd', 'egy irattáros', 'egy mérnök', 'a szolgálatvezető', 'egy szakács',
   'egy kutyakiképző', 'egy tartalékos tizedes', 'a raktárkezelő', 'egy gépkocsivezető'];
 var H_SZAM = function (R) { return R.pick([R.int(2, 9) + ' ezer', R.int(11, 99) + '', R.int(101, 999) + '', R.int(2, 40) + ' millió', '1,5 tonna']); };
 
@@ -19,7 +19,7 @@ var H_SABLON = [
     'A döntést hosszas mérlegelés előzte meg: a bizottság ' + R.int(3, 14) + ' ülésen át vitatta, kockás vagy vonalas legyen-e. Végül a kockás nyert, ' + R.int(51, 54) + '%-kal.']; },
   function (R) { return ['VILÁG', 'Világrekord: ' + R.int(14, 97) + ' aláírás egyetlen nyomtatványon', cap(R.pick(H_HELY)) + ' egy szabadságkérelem ' + R.int(9, 31) + ' nap alatt járta végig a szolgálati utat. A szabadság időpontja közben elmúlt, a kérelmet így jóváhagyták.']; },
   function (R) { var s = R.pick(TARGYAK); return ['TUDOMÁNY', 'Kutatók: ' + az(s.n) + ' akkor is létezik, ha nem vezetik a nyilvántartását', cap(R.pick(H_SZERV)) + ' megdöbbentő eredményét a szakma kétkedve fogadta. Megerősítő vizsgálatot rendeltek el – nyomtatványon.']; },
-  function (R) { return ['GAZDASÁG', 'Rekordot döntött a nyomtatópapír ára – Ödön hadnagy újabb ' + R.int(3, 12) + ' nyomtatványt jelentett be', 'Az elemzők szerint a kereslet „mesterségesen magas”. A hadnagy cáfolta: szerinte a kereslet „szabályzatszerűen magas”.']; },
+  function (R) { return ['GAZDASÁG', 'Rekordot döntött a nyomtatópapír ára – Ödön újabb ' + R.int(3, 12) + ' nyomtatványt jelentett be', 'Az elemzők szerint a kereslet „mesterségesen magas”. Ödön cáfolta: szerinte a kereslet „szabályzatszerűen magas”.']; },
   function (R) { return ['IDŐJÁRÁS', 'Fokozott páratartalom várható a raktárban, a páramentesítő gép riasztási készültségben', 'A meteorológusok ' + R.int(70, 95) + '%-os relatív páratartalmat jeleznek előre a 2-es helyiségben. A víztartály ürítését ' + R.pick(['óránként', 'kétóránként', 'félóránként']) + ' kell elvégezni és dokumentálni.']; },
   function (R) { return ['SPORT', 'Gemkapocs-hajlító világbajnokság: ' + R.int(2, 6) + '. hely a magyar csapatnak', 'A versenyzők ' + R.int(40, 180) + ' másodperc alatt hajlítottak ki egy gemkapcsot, majd a szabályok szerint jegyzőkönyvet vettek fel a rendeltetésellenes felhasználásról.']; },
   function (R) { return ['SPORT', 'Új sportág: a nyomtatvány-kitöltő váltófutás', 'Négy fő, egy toll, egy nyomtatvány. A győztes csapat ' + R.int(11, 59) + ' perc alatt végzett, de a harmadik rovatot fekete tollal írták, ezért kizárták őket.']; },
