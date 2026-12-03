@@ -106,6 +106,25 @@ var ZARO = ['Eddig senki sem olvasta el.', 'A kitöltött lapokat évente egysze
   'A dokumentum hiánya fegyelmi vétség; a tartalma senkit nem érdekel.', 'Ödön hadnagy szerint ez „csak 5 perc”. Mérve: 47 perc.', 'A papír szerint a helyzet stabil. A valóságot nem vizsgálták.',
   'Bevezetése óta a hatékonyság nem változott. Ezt egy újabb táblázat igazolja.', 'Ha a rovat nem értelmezhető, „nem értelmezhető” beírandó – ez a leggyakoribb bejegyzés.'];
 
+
+/* ---------- Az idióta teendők (az ötletkártyára) ---------- */
+var TEENDO = [
+  function (s) { return Az(s.n) + ' állapotát minden reggel fényképezni kell, a fényképet ki kell nyomtatni, a nyomatot pedig le kell fényképezni.'; },
+  function (s) { return Az(s.n) + ' nevében heti jelentést kell írni, első személyben („Jelentem, megvagyok.”).'; },
+  function (s) { return 'Ha ' + az(s.n) + ' nem változott, ezt külön rovatban kell rögzíteni: „nem változott (ellenőrizve)”.'; },
+  function (s) { return Az(s.n) + ' mellé névtáblát kell kihelyezni, a névtáblát pedig fel kell venni a leltárba.'; },
+  function (s) { return 'Szolgálatváltáskor ' + az(s.n) + ' szóban is átadandó: „Átadom ' + az(s.n) + ' tárgyat, rendkívüli esemény nem volt.”'; },
+  function (s) { return Az(s.n) + ' körül 1 m-es biztonsági zónát kell felfesteni, a zóna megsértését jelenteni.'; },
+  function (s) { return 'Évente egyszer ünnepélyes állományba vétel ' + az(s.n) + ' részére, jegyzőkönyvvel és pogácsával.'; },
+  function (s) { return Az(s.n) + ' kódját (' + s.k + ') minden érintett papíron fel kell tüntetni – a nem érintetteken is, a biztonság kedvéért.'; },
+  function (s) { return 'Ha valaki ' + az(s.n) + ' közelében tüsszent, az eseményt környezeti hatásként rögzíteni kell.'; },
+  function (s) { return Az(s.n) + ' elhelyezését havonta 5 cm-rel módosítani kell, majd az új helyet helyszínrajzon átvezetni.'; },
+  function (s) { return 'Negyedévente ki kell tölteni ' + az(s.n) + ' elégedettségi kérdőívét (a válaszokat a kitöltő tippeli).'; },
+  function (s) { return Az(s.n) + ' nyilvántartását kockás füzetben ÉS Excelben is vezetni kell, és a kettőt minden pénteken egyeztetni.'; },
+  function (s) { return 'Ha ' + az(s.n) + ' ' + s.ev[0] + ', a Hibabejelentő lap mellé Kockázatértékelés és Intézkedési terv is kell.'; },
+  function (s) { return 'Minden tartozékot (' + s.p.join(', ') + ') külön leltári számmal kell ellátni, matricával.'; }
+];
+
 /* ---------- Dokumentumfajták ----------
  * t: cím (a tárgy neve után), d: rövid leírás a fajtáról, r: rajzoló(ctx) */
 var FAJTAK = [
@@ -399,12 +418,16 @@ function gyart(tipusSzam, mag) {
   var sz = R.some(ALAIRO, R.int(3, 5));
   var szig = sz.map(function (a, i) { return '<div class="sig"><span class="sl">' + a + ':</span><span class="sn">' + (i === 0 && R.chance(0.6) ? HADNAGY : ember(R)) + '</span><span class="sline"></span></div>'; }).join('');
   var perc = R.int(15, 140);
+  var teendok = T.k ? [] : [R.pick(T.s.x), 'Naponta ellenőrizni kell: „' + R.pick(T.s.c) + '”', R.pick(TEENDO)(T.s)];
+  if (!T.k && R.chance(0.5)) teendok.push(R.pick(TEENDO)(T.s));
+  teendok = teendok.filter(function (t, i) { return teendok.indexOf(t) === i; });
   return {
     tipus: ((tipusSzam % OSSZES) + OSSZES) % OSSZES, mag: mag,
     iktato: pad(((tipusSzam % OSSZES) + OSSZES) % OSSZES, 4) + '-' + mag + '/' + d.getFullYear() + '/ÉRTLM',
     cim: T.cim,
     leiras: leiras + ' ' + extra + R.pick(ZARO),
     perc: perc,
+    teendok: teendok,
     html: '<div class="dh"><div class="org">' + R.pick(SZERV) + '</div><div class="mino">' + R.pick(MINO) + '</div></div>' +
       '<div class="meta"><span>Nyt. szám: <b>' + pad(tipusSzam % OSSZES, 4) + '-' + mag + '/' + d.getFullYear() + '/ÉRTLM</b></span><span>' + R.int(1, 9) + '. sz. példány (' + R.int(9, 12) + ' példányban)</span><span>Rendszeresítő: ' + HADNAGY + '</span></div>' +
       '<h2 class="dt">' + esc(T.cim) + '</h2>' +

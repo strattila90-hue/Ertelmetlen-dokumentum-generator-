@@ -3,7 +3,7 @@
 > Van egy mérnök hadnagy, akinek az a beosztása, hogy nyomtatványokat találjon ki.
 > A telephelyi páramentesítő gépnek felállíttatott egy kockás füzetet. Azóta minden tárgynak van papírja. A papíroknak is.
 
-Egy gombnyomás – és kész egy teljesen felesleges, de szakmainak tűnő katonai dokumentum, rövid leírással arról, **miért létezik**.
+Egy gombnyomás – és kész egy teljesen felesleges, de szakmainak tűnő katonai dokumentum ötlete: rövid leírás arról, **miért létezik**, és a hozzá tartozó idióta **kötelező teendők**. (A kitöltött papír is megnézhető, ha nagyon kell.)
 
 - **1091 féle dokumentum**: 20 dokumentumfajta (menetlevél, üzemóra-nyilvántartó lap, TFR F1–F4 adatlap, munkautalvány, átadás-átvételi jegyzőkönyv, kockás füzet, KPI-jelentés, kockázatértékelés…) × 53 nyilvántartott tárgy (páramentesítő gép, hólapát júliusban, gemkapocs, telephelyi pocsolya…) + 31 különleges egyedi irat („Nyilvántartás a nyilvántartásokról”, „Kérelem kérelem-nyomtatvány igényléséhez”…).
 - Minden papír tartalma véletlenszerű, de **iktatószámmal visszakereshető** (ugyanaz a szám = ugyanaz a papír).

@@ -25,7 +25,7 @@
   </section>
 
   <div class="actions">
-    <button class="big" id="uj" type="button">📄 Új dokumentum kiutalása</button>
+    <button class="big" id="uj" type="button">📄 Új értelmetlen ötlet</button>
     <div class="row">
       <button class="sm" id="elozo" type="button" aria-label="Előző dokumentum">‹ Előző</button>
       <button class="sm" id="oszt" type="button">Megosztás</button>
@@ -35,12 +35,15 @@
   </div>
 
   <aside class="note" id="note" aria-live="polite">
-    <div class="nh">Miért létezik ez a papír?</div>
+    <div class="nh">Mai értelmetlen ötlet · Ödön hadnagy asztaláról</div>
+    <h2 class="ncim" id="cim"></h2>
     <p id="leiras"></p>
+    <div id="teendo"></div>
     <div class="nf"><span id="perc"></span><span id="iktato" class="mono"></span></div>
   </aside>
 
-  <article class="paper" id="paper"></article>
+  <button class="sm wide" id="papirBtn" type="button" aria-expanded="false" aria-controls="paper">📄 Mutasd a kitöltött papírt is (ha nagyon kell)</button>
+  <article class="paper" id="paper" hidden></article>
 
   <section class="stats">
     <div><b id="stDb">0</b><span>legyártott papír</span></div>

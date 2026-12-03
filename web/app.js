@@ -32,7 +32,16 @@
     var pp = $('paper');
     pp.classList.remove('in'); void pp.offsetWidth; pp.classList.add('in');
     pp.innerHTML = cur.html;
+    $('cim').textContent = cur.cim;
     $('leiras').textContent = cur.leiras;
+    var td = $('teendo'); td.innerHTML = '';
+    if (cur.teendok.length) {
+      var h = document.createElement('div'); h.className = 'nh'; h.textContent = 'Kötelező teendők'; td.appendChild(h);
+      var ul = document.createElement('ul'); ul.className = 'tl';
+      cur.teendok.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      td.appendChild(ul);
+    }
+    var nt = $('note'); nt.classList.remove('in'); void nt.offsetWidth; nt.classList.add('in');
     $('perc').textContent = 'Kitöltési idő: ' + cur.perc + ' perc';
     $('iktato').textContent = cur.iktato;
     if (uj) {
@@ -48,13 +57,18 @@
     $('stFa').textContent = (Math.round(stat.db * 0.06 * 100) / 100).toLocaleString('hu-HU');
   }
 
+  function papir(on) {
+    $('paper').hidden = !on; $('papirBtn').setAttribute('aria-expanded', on ? 'true' : 'false');
+    $('papirBtn').textContent = on ? '✕ A papír elrejtése' : '📄 Mutasd a kitöltött papírt is (ha nagyon kell)';
+  }
+  $('papirBtn').onclick = function () { papir($('paper').hidden); };
   $('uj').onclick = function () { mutat(ujTipus(), 1 + rnd(999999), true); window.scrollTo({ top: $('note').offsetTop - 8, behavior: 'smooth' }); };
   $('elozo').onclick = function () {
     if (hist.length < 2) { toast('Nincs előző papír. (Erről papírt kellene kiállítani.)'); return; }
     hist.pop(); var h = hist[hist.length - 1]; LS.set('hist', hist); mutat(h[0], h[1], false);
   };
 
-  function szoveg() { return '📄 ' + cur.cim + '\n\n' + cur.leiras + '\n\nIktatószám: ' + cur.iktato + '\n\nÉrtelmetlen Dokumentum Generátor – ' + APK; }
+  function szoveg() { return '📄 ' + cur.cim + '\n\n' + cur.leiras + (cur.teendok.length ? '\n\nKötelező teendők:\n– ' + cur.teendok.join('\n– ') : '') + '\n\nIktatószám: ' + cur.iktato + '\n\nÉrtelmetlen Dokumentum Generátor – ' + APK; }
   $('oszt').onclick = function () {
     if (!cur) return;
     var t = szoveg();
