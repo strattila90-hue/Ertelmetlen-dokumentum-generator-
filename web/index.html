@@ -3,56 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3b4a2f">
+<meta name="theme-color" content="#1c2316">
 <title>Értelmetlen Dokumentum Generátor</title>
+<link rel="preload" href="fonts/black-ops-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <div class="logo" aria-hidden="true">📄</div>
-    <div>
-      <h1>Értelmetlen Dokumentum Generátor</h1>
-      <p class="sub">Papírfalvi Ödön mk. hdgy. nyomtatványtára · <b id="nf">0</b> féle felesleges papír</p>
+    <div class="seal" aria-hidden="true"><span>ÉDG</span></div>
+    <div class="bt">
+      <h1><span class="l1">Értelmetlen</span><span class="l2">Dokumentum Generátor</span></h1>
+      <p class="sub">Papírfalvi Ödön mk. hdgy. ötlettára · <b id="nf">0</b> féle felesleges papír</p>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="story" id="story">
-    <p><b>Az alaphelyzet:</b> van egy mérnök hadnagy, akinek az a beosztása, hogy nyomtatványokat találjon ki. A telephelyi páramentesítő gépnek felállíttatott egy kockás füzetet. Azóta minden tárgynak van papírja. A papíroknak is.</p>
-    <button class="link" id="storyX" type="button">Értem, mutasd a papírt ›</button>
-  </section>
+  <!-- ===== ÖTLET ===== -->
+  <section class="view" id="v-otlet" aria-labelledby="t-otlet">
+    <div class="story" id="story">
+      <p><b>Az alaphelyzet:</b> van egy mérnök hadnagy, akinek az a beosztása, hogy nyomtatványokat találjon ki. A telephelyi páramentesítő gépnek felállíttatott egy kockás füzetet. Azóta minden tárgynak van papírja. A papíroknak is.</p>
+      <button class="link" id="storyX" type="button">Értem, mutasd ›</button>
+    </div>
 
-  <div class="actions">
-    <button class="big" id="uj" type="button">📄 Új értelmetlen ötlet</button>
+    <button class="big" id="uj" type="button"><span class="bi" aria-hidden="true">✦</span> Új értelmetlen ötlet</button>
     <div class="row">
-      <button class="sm" id="elozo" type="button" aria-label="Előző dokumentum">‹ Előző</button>
+      <button class="sm" id="elozo" type="button">‹ Előző</button>
       <button class="sm" id="oszt" type="button">Megosztás</button>
       <button class="sm" id="keres" type="button">Iktatószám</button>
-      <button class="sm" id="letolt" type="button">📲 APK</button>
+      <button class="sm" id="letolt" type="button">APK</button>
     </div>
-  </div>
 
-  <aside class="note" id="note" aria-live="polite">
-    <div class="nh">Mai értelmetlen ötlet · Ödön hadnagy asztaláról</div>
-    <h2 class="ncim" id="cim"></h2>
-    <p id="leiras"></p>
-    <div id="teendo"></div>
-    <div class="nf"><span id="perc"></span><span id="iktato" class="mono"></span></div>
-  </aside>
+    <article class="akta" id="note" aria-live="polite">
+      <div class="ftab"><span>AKTA</span><b id="iktato" class="mono"></b></div>
+      <div class="abody">
+        <div class="kick">Mai értelmetlen ötlet</div>
+        <h2 class="ncim" id="cim"></h2>
+        <p class="lead" id="leiras"></p>
+        <div id="teendo"></div>
+        <div class="nf"><span id="perc"></span><span>Elolvasta: 0 fő</span></div>
+      </div>
+      <div class="rstamp" id="rstamp" aria-hidden="true"></div>
+    </article>
 
-  <button class="sm wide" id="papirBtn" type="button" aria-expanded="false" aria-controls="paper">📄 Mutasd a kitöltött papírt is (ha nagyon kell)</button>
-  <article class="paper" id="paper" hidden></article>
+    <button class="sm wide" id="papirBtn" type="button" aria-expanded="false" aria-controls="paper">Mutasd a kitöltött papírt is (ha nagyon kell)</button>
+    <article class="paper" id="paper" hidden></article>
 
-  <section class="stats">
-    <div><b id="stDb">0</b><span>legyártott papír</span></div>
-    <div><b id="stOra">0</b><span>elpazarolt munkaóra</span></div>
-    <div><b id="stFa">0</b><span>kivágott fa (becsült)</span></div>
+    <div class="stats">
+      <div><b id="stDb">0</b><span>legyártott papír</span></div>
+      <div><b id="stOra">0</b><span>elpazarolt munkaóra</span></div>
+      <div><b id="stFa">0</b><span>kivágott fa</span></div>
+    </div>
   </section>
 
-  <p class="disc">Szatíra. Minden szereplő, alakulat és nyomtatvány kitalált. Nem minősített – komolyan nem.</p>
+  <!-- ===== HÍREK ===== -->
+  <section class="view" id="v-hirek" hidden aria-labelledby="t-hirek">
+    <div class="mast">
+      <div class="mt">Értelmetlen Híradó</div>
+      <div class="mdate"><button class="nav" id="hPrev" type="button" aria-label="Előző nap">‹</button><span id="hDate"></span><button class="nav" id="hNext" type="button" aria-label="Következő nap">›</button></div>
+      <div class="msub">Napi értelmetlen hírek a világból · minden nap új kiadás</div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="tk" id="hTick"></div></div>
+    <div id="hList"></div>
+  </section>
+
+  <!-- ===== BÖRZE ===== -->
+  <section class="view" id="v-borze" hidden aria-labelledby="t-borze">
+    <div class="mast">
+      <div class="mt">Ötletbörze katonáknak</div>
+      <div class="msub">Itt cserél gazdát a legfeleslegesebb ötlet. Szavazz, vagy add be a sajátodat!</div>
+    </div>
+    <form class="beadas" id="bForm">
+      <label class="fl" for="bTxt">Saját értelmetlen ötletem</label>
+      <textarea id="bTxt" rows="3" maxlength="300" placeholder="pl. A radiátor bordáit számozzuk meg, és minden reggel olvassuk fel őket."></textarea>
+      <div class="brow"><span class="mut" id="bCnt">0 / 300</span><button class="big sm2" type="submit">Beadom (3 példányban)</button></div>
+      <p class="mut">A saját ötleteid csak ezen a telefonon tárolódnak – a Megosztással küldheted tovább a bajtársaknak.</p>
+    </form>
+    <div id="bSajat"></div>
+    <h3 class="sh">A nap ötletei</h3>
+    <div id="bList"></div>
+  </section>
+
+  <p class="disc">Szatíra. Minden szereplő, alakulat, hír és nyomtatvány kitalált. Nem minősített – komolyan nem.</p>
 </main>
+
+<nav class="tabs" aria-label="Fülek">
+  <button type="button" data-tab="otlet" id="t-otlet"><span class="ti" aria-hidden="true">✦</span><span>Ötlet</span></button>
+  <button type="button" data-tab="hirek" id="t-hirek"><span class="ti" aria-hidden="true">▤</span><span>Hírek</span></button>
+  <button type="button" data-tab="borze" id="t-borze"><span class="ti" aria-hidden="true">✚</span><span>Börze</span></button>
+</nav>
 
 <div class="sheet" id="sheet" hidden>
   <div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sht">
@@ -65,6 +106,8 @@
 
 <script src="targyak.js"></script>
 <script src="generator.js"></script>
+<script src="hirek.js"></script>
+<script src="borze.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
